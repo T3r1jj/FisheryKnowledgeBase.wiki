@@ -1,6 +1,44 @@
 = Implementation
-This page is meant to describe the implementation of KnowledgeBase API. The project has been created in order to provide data for a fishery project from external sources.
+
+[.lead]
+This page is meant to describe the implementation of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presended at link:api[licenses page].], for the fishery project. 
+
+== Technologies used
+KnowledgeBase uses the following technologies to obtain basic fishery data:
+
+. Web crawling
+. Web scraping
+. External web services
+
+While web crawling works as subsequent browsing web pages, web scraping is used to find and extract desirable content (text, images, html) by searching by html tag or css selector. On the other hand, external web services provide data in already defined format, but not necessarily abstracted out for functionalities offered by the fishery project.
 
 == Article API
+The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. 
+
+=== /article
+
+=== /article/request
+
+=== /article/tags/{type}
+
 == Fish API
+The Fish API uses web scraping with minimal web crawling to obtain data related to fishes.
+
+=== /fish
+
+=== /fish/exist
+
+=== /fish/images
+
+=== /fish/protection
+
+=== /fish/{name}
+
 == Fishery API
+The Fishery API uses external web services in order to find, process and offer data desired by the fishery project.
+
+=== /fishery
+
+=== /fishery/forecast
+
+=== /fishery/weather
