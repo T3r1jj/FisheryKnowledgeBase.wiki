@@ -1,5 +1,5 @@
-## API v0.5.0-alpha
-Current version provides only stubs. Full implementation will come in beta. Watch for version changes as the API in alpha is not stable. The following description is in OpenAPI:
+# API v1.2.2
+API provided in this version should be fully working. If something's wrong create an issue or contact the author. The following API description is in OpenAPI:
 ```json
 {  
    "swagger":"2.0",
