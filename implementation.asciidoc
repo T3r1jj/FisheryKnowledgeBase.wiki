@@ -1,0 +1,6 @@
+= Implementation
+This page is meant to describe the implementation of KnowledgeBase API. The project has been created in order to provide data for a fishery project from external sources.
+
+== Article API
+== Fish API
+== Fishery API
