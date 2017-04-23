@@ -1,44 +1,101 @@
-= Implementation
+= Fishery KnowledgeBase Implementation
 
 [.lead]
-This page is meant to describe the implementation of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presended at link:api[licenses page].], for the fishery project. 
+This page is meant to describe the **implementation** of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presended at link:api[licenses page].], for the fishery project. The data can be requested through REST services.
 
-== Technologies used
+[.text-center]
+==  Technologies used 
+
+[.text-left]
 KnowledgeBase uses the following technologies to obtain basic fishery data:
-
+[.text-left]
 . Web crawling
 . Web scraping
 . External web services
 
+[.text-left]
 While web crawling works as subsequent browsing web pages, web scraping is used to find and extract desirable content (text, images, html) by searching by html tag or css selector. On the other hand, external web services provide data in already defined format, but not necessarily abstracted out for functionalities offered by the fishery project.
 
+[.text-left]
+To build KnowledgeBase I have used (among others):
+[.text-left]
+- Spring Boot
+- Springfox with Swagger2 for UI and OpenAPI description of REST API
+- Heroku for hosting the app
+- Gitlab CI
+- JUnit for figuring out the implementation
+
+[.text-center]
 == Article API
-The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. 
+[.text-left]
+The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. Used components:
+[.text-left]
+- Jsoup (Java HTML parser) library
+- MongoDB (@mlab) - NoSQL database
 
+[.text-left]
 === /article
+[.text-left]
+Finds extracted articles by request id, removes it from database (limited db size) and returns to the client.
 
+[.text-left]
 === /article/request
 
+Requests articles search based on tags. Can be quick < 15 minutes or long < 150 minutes. Uses Jsoup to extract data if requested number of tags are inside the same div tag. Crawling is done based on own implementation. Two root points are set up as crawling start points: google and https://en.wikipedia.org/wiki/Index_of_fishing_articles[wikipedia fishery articles]. Social media hosts are blacklisted.
+
+- Quick search is equal to running one Crawler deep in google search with extended search result count to 90.
+- Long search is equal to running two Crawlers. One shallow in google search. Another one also shallow in wikipedia fishery articles.
+
+The crawling is done concurrently in a fixed thread pool. The results are saved as a list of articles in a db (mongoDB@mlab). After that another request is downloaded from db and taken care of (the requests are queued in the db).
+
+[.text-left]
 === /article/tags/{type}
 
+Returns list of tags based on type. For that the data is extracted from some popular fishery sites and shops. Data from each site is extracted in concurrency.
+
+[.text-center]
 == Fish API
-The Fish API uses web scraping with minimal web crawling to obtain data related to fishes.
+[.text-left]
+The Fish API uses web scraping with minimal web crawling to obtain data related to fishes. Used components:
+[.text-left]
+- Jsoup (Java HTML parser) library
 
+[.text-left]
 === /fish
+Goes to http://www.fishbase.org/Country/[Fishbase] and extracts fish names for requested country from all pages.
 
+[.text-left]
 === /fish/exist
+Goes to http://gbif.org/occurrence/search[qbif] and passess parameters (bounding box and fish name). Returns true if any result is returned.
 
+[.text-left]
 === /fish/images
+Looks for images in http://www.fishbase.org/photos/thumbnailssummary.php[Fishbase] by searching for CC-BY license. Extracts raw (not thumbnail) image.
 
+[.text-left]
 === /fish/protection
+Searches for protection info about species on http://www.iucnredlist.org[IUCN Red List] and extracts requested info about fish by name.
 
+[.text-left]
 === /fish/{name}
+Extracts more info about fish at http://www.fishbase.org/ComNames/[FishBase] by searching for name and opening subsequent pages
 
+[.text-center]
 == Fishery API
-The Fishery API uses external web services in order to find, process and offer data desired by the fishery project.
+[.text-left]
+The Fishery API uses external web services in order to find, process and offer data desired by the fishery project. Used components:
 
+[.text-left]
+- Retrofit (HTTP REST -> Java interface) library
+
+[.text-left]
 === /fishery
+Fetches info about fisheries in a given country from OpenStreetMap database through OverpassAPI.
 
+[.text-left]
 === /fishery/forecast
+Uses http://api.openweathermap.org[OpenWeatherMap] weather API to fetch and parse data to our format.
 
+[.text-left]
 === /fishery/weather
+Uses http://api.openweathermap.org[OpenWeatherMap] forecast API to fetch and parse data to our format.
