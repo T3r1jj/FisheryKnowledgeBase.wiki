@@ -1,4 +1,4 @@
-# API v1.2.2
+# API v1.2.3
 API provided in this version should be fully working. If something's wrong create an issue or contact the author. The following API description is in OpenAPI:
 ```json
 {  
