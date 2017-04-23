@@ -33,7 +33,7 @@ To build KnowledgeBase I have used (among others):
 The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. Used components:
 [.text-left]
 - Jsoup (Java HTML parser) library
-- MongoDB (@mlab) - NoSQL database
+- MongoDB (@mlab) NoSQL database
 
 [.text-left]
 === /article
