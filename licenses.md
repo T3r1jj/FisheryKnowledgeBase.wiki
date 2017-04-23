@@ -1,9 +1,10 @@
 # KnowledgeBase components/API licenses
-This page is meant to present licenses based on which KnowledgeBase uses external web sources to obtain data required to be provided by the API.
+This page is meant to present licenses based on which KnowledgeBase works (thanks to external websites / webservices / components) and provides data through API.
+
 
 ## API licenses
 
-| Interface  | License  | More info / source |
+| Interface  | License  | More info / sources |
 |---|---|---|
 | /article  | educational, CC-BY-SA 4.0  | https://google.com, https://www.wikipedia.org/  |
 | /article/request  | educational, CC-BY-SA 4.0  | https://google.com, https://www.wikipedia.org/  |
@@ -17,9 +18,17 @@ This page is meant to present licenses based on which KnowledgeBase uses externa
 | /fishery/forecast  | CC-BY-SA 4.0  | https://openweathermap.org/terms  |
 | /fishery/weather  | CC-BY-SA 4.0  | https://openweathermap.org/terms |
 
+
 ## Used components licenses
-| Interface  | License  | More info / source |
+
+| Component  | License  | More info / sources |
 |---|---|---|
-| Interface  | License  | More info / source |
-| Interface  | License  | More info / source |
-| Interface  | License  | More info / source |
+| Gson     | Apache 2.0  | https://github.com/google/gson |
+| Jsoup     | MIT  | https://github.com/jhy/jsoup |
+| MongoDB drivers  | Apache 2.0   | http://www.mongodb.org/about/licensing/ |
+| MongoDB DB usage  | GNU AGPL v3.0 as "separate work"  | http://www.mongodb.org/about/licensing/ |
+| nv-i18n      | Apache 2.0  | https://github.com/TakahikoKawasaki/nv-i18n |
+| Retrofit    | Apache 2.0  | http://square.github.io/retrofit/ |
+| Spring and Spring-Boot  | Apache 2.0  | https://projects.spring.io/spring-boot/ |
+| Springfox   | Apache 2.0  | http://springfox.github.io/springfox/ |
+| Swagger   | Apache 2.0  | http://swagger.io/ |
