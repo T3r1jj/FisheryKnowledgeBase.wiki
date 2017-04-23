@@ -105,3 +105,5 @@ Uses http://api.openweathermap.org[OpenWeatherMap] weather API to fetch and pars
 [.text-left]
 === /fishery/weather
 Uses http://api.openweathermap.org[OpenWeatherMap] forecast API to fetch and parse data to our format.
+ +
+ +
