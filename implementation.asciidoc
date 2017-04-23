@@ -3,9 +3,9 @@
 [.lead]
 This page is meant to describe the **implementation** of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presended at link:api[licenses page].], for the fishery project. The data can be requested through REST services.
 
+'''
 [.text-center]
 ==  Technologies used 
-
 [.text-left]
 KnowledgeBase uses the following technologies to obtain basic fishery data:
 [.text-left]
@@ -24,6 +24,8 @@ To build KnowledgeBase I have used (among others):
 - Heroku for hosting the app
 - Gitlab CI
 - JUnit for figuring out the implementation
+
+'''
 
 [.text-center]
 == Article API
@@ -53,6 +55,8 @@ The crawling is done concurrently in a fixed thread pool. The results are saved 
 
 Returns list of tags based on type. For that the data is extracted from some popular fishery sites and shops. Data from each site is extracted in concurrency.
 
+'''
+
 [.text-center]
 == Fish API
 [.text-left]
@@ -79,6 +83,8 @@ Searches for protection info about species on http://www.iucnredlist.org[IUCN Re
 [.text-left]
 === /fish/{name}
 Extracts more info about fish at http://www.fishbase.org/ComNames/[FishBase] by searching for name and opening subsequent pages
+
+'''
 
 [.text-center]
 == Fishery API
