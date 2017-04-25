@@ -30,7 +30,7 @@ To build KnowledgeBase I have used (among others):
 [.text-center]
 == Article API
 [.text-left]
-The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. Used components:
+The Article API uses web crawling and web scraping to extract articles (or resembling ones) from external sites. Articles fetch and request interfaces require passing a TOTP token. A separate module has been created for token generation and validation. Used components:
 [.text-left]
 - Jsoup (Java HTML parser) library
 - MongoDB (@mlab) NoSQL database
@@ -38,12 +38,12 @@ The Article API uses web crawling and web scraping to extract articles (or resem
 [.text-left]
 === /article
 [.text-left]
-Finds extracted articles by request id, removes it from database (limited db size) and returns to the client.
+Finds extracted articles by request id, removes it from database (limited db size) and returns to the client. A repository cleaner has been also implemented. It sweeps the database by removing scraped articles but not fetched for 6 hours from scraping finish.
 
 [.text-left]
 === /article/request
 
-Requests articles search based on tags. Can be quick < 15 minutes or long < 150 minutes. Uses Jsoup to extract data if requested number of tags are inside the same div tag. Crawling is done based on own implementation. Two root points are set up as crawling start points: google and https://en.wikipedia.org/wiki/Index_of_fishing_articles[wikipedia fishery articles]. Social media hosts are blacklisted.
+Requests articles search based on tags. Can be quick < 15 minutes or long < 150 minutes. Uses Jsoup to extract data if requested number of tags are inside the same div tag. Crawling is done based on own implementation. Two root points are set up as crawling start points: google and https://en.wikipedia.org/wiki/Index_of_fishing_articles[wikipedia fishery articles]. Social media hosts are blacklisted. There is a limit set for unscraped requests which is 100.
 
 - Quick search is equal to running one Crawler deep in google search with extended search result count to 90.
 - Long search is equal to running two Crawlers. One shallow in google search. Another one also shallow in wikipedia fishery articles.
