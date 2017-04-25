@@ -16,6 +16,7 @@ KnowledgeBase uses the following technologies to obtain basic fishery data:
 [.text-left]
 While web crawling works as subsequent browsing web pages, web scraping is used to find and extract desirable content (text, images, html) by searching by html tag or css selector. On the other hand, external web services provide data in already defined format, but not necessarily abstracted out for functionalities offered by the fishery project.
 
+
 [.text-left]
 To build KnowledgeBase I have used (among others):
 [.text-left]
