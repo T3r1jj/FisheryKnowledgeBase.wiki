@@ -23,7 +23,7 @@ To build KnowledgeBase I have used (among others):
 - Spring Boot
 - Springfox with Swagger2 for UI and OpenAPI description of REST API
 - Heroku for hosting the app
-- Gitlab CI
+- Gitlab CI/CD
 - JUnit for figuring out the implementation
 
 '''
