@@ -1,4 +1,4 @@
-# API v1.4.2
+# FisheryKnowledgeBase API v1.4.2
 API provided in this version should be fully working. If something's wrong create an issue or contact the author. The following API description is in OpenAPI:
 ```json
 {
@@ -9,8 +9,7 @@ API provided in this version should be fully working. If something's wrong creat
       "title":"FisheryKnowledgeBase API - The Fishery project 3rd module",
       "contact":{
          "name":"Damian Terlecki, T3r1jj@github",
-         "url":"https://gitlab.com/T3r1jj/FisheryKnowledgeBase",
-         "email":"t3r1jj@gmail.com"
+         "url":"https://gitlab.com/T3r1jj/FisheryKnowledgeBase"
       },
       "license":{
          "name":"Used components (licenses)",
