@@ -1,7 +1,7 @@
 = FisheryKnowledgeBase Implementation
 
 [.lead]
-This page is meant to describe the **implementation** of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presended at link:api[licenses page].], for the fishery project. The data can be requested through REST services.
+This page is meant to describe the **implementation** of KnowledgeBase API. The project has been created in order to provide data, from external sourcesfootnote:[Obtaining data from external sources is allowed under integral licenses presented at link:api[licenses page].], for the fishery project. The data can be requested through REST services.
 
 '''
 [.text-center]
